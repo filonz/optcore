@@ -3,95 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PC Optimizer — Максимальный FPS без фризов</title>
+    <title>PULSAR — PC Optimization</title>
     <style>
         :root {
-            --bg: #0b0e14;
-            --card: #131822;
-            --border: #1f293a;
-            --accent: #ff5500;
-            --accent-hover: #ff7733;
-            --text: #f3f4f6;
-            --muted: #9ca3af;
+            --bg: #000000;
+            --surface: #0a0a0c;
+            --surface-hover: #111115;
+            --border: rgba(255, 255, 255, 0.12);
+            --border-bright: rgba(255, 255, 255, 0.35);
+            --text: #ffffff;
+            --muted: #8e8e98;
+            --green: #10b981;
+            --red: #ef4444;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-        
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 55%);
+        }
+
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
         /* Шапка */
-        header { border-bottom: 1px solid var(--border); padding: 20px 0; position: sticky; top: 0; background: rgba(11, 14, 20, 0.85); backdrop-filter: blur(10px); z-index: 100; }
-        .nav { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
-        .logo span { color: var(--accent); }
-        
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+        .brand { display: flex; align-items: center; text-decoration: none; }
+        .brand img { height: 42px; width: auto; mix-blend-mode: screen; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; letter-spacing: 0.3px; }
+        .nav-links a:hover { color: var(--text); text-shadow: 0 0 12px rgba(255,255,255,0.6); }
+
         /* Кнопки */
-        .btn { display: inline-block; background: var(--accent); color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.2s; border: none; cursor: pointer; }
-        .btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
-        .btn-sm { padding: 8px 18px; font-size: 14px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            background: #ffffff;
+            color: #000000; font-weight: 700; font-size: 15px;
+            padding: 14px 32px; border-radius: 8px;
+            text-decoration: none; border: 1px solid #ffffff; cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            background: #e5e5e5;
+            transform: translateY(-2px);
+            box-shadow: 0 0 38px rgba(255, 255, 255, 0.5);
+        }
+        .btn-sm { padding: 9px 22px; font-size: 14px; }
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            color: #ffffff;
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-bright);
+            box-shadow: none;
+        }
 
-        /* Первый экран */
-        .hero { text-align: center; padding: 100px 0 80px; background: radial-gradient(circle at top, rgba(255, 85, 0, 0.15), transparent 60%); }
-        .badge { display: inline-block; background: var(--card); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 13px; color: var(--muted); margin-bottom: 20px; }
-        .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
-        .hero h1 span { color: var(--accent); }
-        .hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto 35px; }
-        .meta-info { margin-top: 15px; font-size: 13px; color: var(--muted); }
+        /* Hero-блок */
+        .hero {
+            padding: 70px 0 60px;
+            display: grid; grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px; align-items: center;
+        }
+        .hero-logo {
+            max-width: 340px; width: 100%; height: auto;
+            margin-bottom: 18px;
+            mix-blend-mode: screen;
+            display: block;
+        }
+        .badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: #d4d4d8; font-size: 13px; font-weight: 500;
+            padding: 6px 14px; border-radius: 99px; margin-bottom: 22px;
+        }
+        .dot { width: 7px; height: 7px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 10px #ffffff; }
+        .hero h1 { font-size: 46px; font-weight: 800; line-height: 1.15; margin-bottom: 18px; letter-spacing: -0.5px; }
+        .hero h1 span { color: #a1a1aa; font-weight: 600; }
+        .hero p { color: var(--muted); font-size: 16.5px; margin-bottom: 32px; max-width: 520px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+        .hero-meta { margin-top: 16px; font-size: 13px; color: var(--muted); }
 
-        /* Сетка карточек */
-        .section { padding: 60px 0; }
-        .section-title { font-size: 32px; font-weight: 700; margin-bottom: 40px; text-align: center; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .card { background: var(--card); border: 1px solid var(--border); padding: 28px; border-radius: 14px; transition: 0.2s; }
-        .card:hover { border-color: var(--accent); }
-        .card h3 { font-size: 20px; margin-bottom: 10px; }
-        .card p { color: var(--muted); font-size: 15px; }
+        /* Интерактивный 3D-блок ПК */
+        .pc-stage {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(255, 255, 255, 0.03);
+            text-align: center;
+            user-select: none;
+        }
+        .stage-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px; letter-spacing: 0.5px; }
+        .status-pill { color: #ffffff; font-weight: 600; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+        #pc-canvas { width: 100%; height: 290px; cursor: grab; display: block; }
+        #pc-canvas:active { cursor: grabbing; }
+        .stage-hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+        /* Секции */
+        .section { padding: 70px 0; }
+        .section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+        .section-head h2 { font-size: 32px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.3px; }
+        .section-head p { color: var(--muted); font-size: 16px; }
+
+        /* Сетка возможностей */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px; padding: 28px;
+            transition: 0.25s;
+        }
+        .card:hover { background: var(--surface-hover); border-color: var(--border-bright); transform: translateY(-3px); }
+        .card-icon {
+            width: 42px; height: 42px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; margin-bottom: 18px; color: #ffffff;
+        }
+        .card h3 { font-size: 18.5px; margin-bottom: 10px; }
+        .card p { color: var(--muted); font-size: 14.5px; }
+        .card-tag { display: inline-block; margin-top: 14px; font-size: 12px; color: #d4d4d8; font-weight: 600; }
+
+        /* Блок Убрали / Добавили */
+        .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .compare-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+        .compare-box h3 { font-size: 19px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .compare-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+        .compare-item { display: flex; gap: 12px; align-items: flex-start; }
+        .icon-bad { color: var(--red); font-weight: 800; font-size: 16px; margin-top: 2px; }
+        .icon-good { color: var(--green); font-weight: 800; font-size: 16px; margin-top: 2px; }
+        .compare-item strong { display: block; font-size: 15px; margin-bottom: 2px; }
+        .compare-item span { font-size: 13.5px; color: var(--muted); }
+
+        /* FAQ */
+        .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        details {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 18px 22px; cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        details:hover { border-color: var(--border-bright); }
+        summary { font-weight: 600; font-size: 16px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::after { content: '+'; color: #ffffff; font-size: 22px; font-weight: 400; }
+        details[open] summary::after { content: '−'; }
+        details p { margin-top: 12px; color: var(--muted); font-size: 14.5px; }
 
         /* Подвал */
-        footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--muted); font-size: 14px; margin-top: 60px; }
+        footer { border-top: 1px solid var(--border); padding: 36px 0; margin-top: 40px; color: var(--muted); font-size: 14px; }
+        .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
+        @media (max-width: 860px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; }
+            .hero-logo { margin: 0 auto 18px; }
+            .hero p { margin: 0 auto 28px; }
+            .hero-actions { justify-content: center; }
+            .compare-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 36px; }
+        }
     </style>
 </head>
 <body>
 
     <header>
         <div class="container nav">
-            <div class="logo">OPT<span>CORE</span> <small style="font-size: 12px; color: var(--muted);">v1.0</small></div>
-            <a href="https://github.com/filonz/optcore/releases/download/v1.0.0/intPolicy_x64.exe">Скачать</a>
+            <a href="#" class="brand">
+                <img src="logo.png" alt="PULSAR PC Optimization">
+            </a>
+            <nav class="nav-links">
+                <a href="#features">Возможности</a>
+                <a href="#approach">Подход</a>
+                <a href="#faq">Вопросы</a>
+            </nav>
+            <a href="https://github.com" class="btn btn-sm">Скачать</a>
         </div>
     </header>
 
     <main>
+        <!-- Главный экран -->
         <section class="hero container">
-            <div class="badge">Windows 10 / 11 • Полностью бесплатно</div>
-            <h1>Игры без фризов.<br><span>Windows</span> без лишнего.</h1>
-            <p>Безопасная настройка системы под ровный кадр, очистка мусора и отключение фоновой нагрузки в один клик.</p>
-            <a href="https://github.com/filonz/optcore/releases/download/v1.0.0/intPolicy_x64.exe">Скачать установщик (v1.0)</a>
-            <div class="meta-info">Размер: ~15 МБ • Откат любых настроек одной кнопкой</div>
-        </section>
-
-        <section class="section container">
-            <h2 class="section-title">Что умеет программа</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>🚀 Игровой буст</h3>
-                    <p>Оптимизация приоритетов процессора и видеокарты для стабильного FPS и снижения задержки ввода.</p>
-                </div>
-                <div class="card">
-                    <h3>🧹 Умная очистка</h3>
-                    <p>Удаление временных файлов, старого кэша обновлений Windows и мусора браузеров без риска для личных данных.</p>
-                </div>
-                <div class="card">
-                    <h3>🛡️ Безопасный откат</h3>
-                    <p>Перед любым изменением создается резервная копия. Вернуть стандартные настройки Windows можно в любой момент.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            OPTCORE Optimizer © 2026 • Все права защищены
-        </div>
-    </footer>
-
-</body>
-</html>
+            <div>
+                <div class="badge"><span class="dot"></span> PULSAR • Windows 10 / 11 (x64)</div>
+                <img src="logo.png" alt="PULSAR" class="hero-logo">
+                <h1>Ровный кадр.<br><span>Минимальный</span> отклик.</h1>
+                <p>Интеллектуальная оптимизация Windows и игровых параметров. Убирает микрофризы, снижает задержку ввода и безопасно откатывается в один клик.</p>
+                <div class="hero-actions">
+                    <a href="https://github.com" class="btn">
+                        Скачать PULSAR v1.0
+                    </a>
