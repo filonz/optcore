@@ -1,5 +1,10 @@
-PULSAR — PC Optimization
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PULSAR — PC Optimization</title>
+<style>
 :root{--bg:#040406;--card:#0b0b0f;--card2:#121218;--brd:rgba(255,255,255,.12);--txt:#fff;--mut:#8e8e9a;--grn:#10b981;--red:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
 html{scroll-behavior:smooth}
@@ -67,177 +72,124 @@ input:checked+.sl:before{transform:translateX(22px);background:#000}
 footer{border-top:1px solid var(--brd);padding:30px 0;margin-top:40px;color:var(--mut);font-size:13.5px}
 .f-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.hero,.cmp,.w-body{grid-template-columns:1fr}.links{display:none}.hero{text-align:center}.h-logo{margin:0 auto 14px}.hero p{margin:0 auto 24px}.h-btns{justify-content:center}}
-
-
-
-PULSAR
-ИнтерфейсВозможностиПодход
-
-Онлайн: 1
-❄ Снег: Вкл
-Скачать
-
-
-Чистый FPS.
-Нулевая задержка.
-Настройка системы под соревновательные игры. Оптимизация прерываний, очистка мусора и ровный 1% Low с полным откатом в один клик.
-Скачать PULSAR v1.0
-Посмотреть интерфейс
-
-
-1Сейчас на сайте
-—Всего визитов
-—Скачиваний
-
-
-
-PULSAR CORE 3D● MSI Mode Active
-
-Потяни мышкой для вращенияWindows 10/11 x64
-Интерфейс программыПокликай по вкладкам и переключателям прямо здесь.
-
-PULSAR OPTIMIZER v1.0Admin Mode
-
-
-⚡ Игровой буст
-⚙️ Система и сеть
-🧹 Очистка
-
-
-
-MSI Mode для GPU и USBПрямая обработка прерываний без очередей
-Приоритет игрового окнаМаксимум ресурсов CPU активной игре
-
-
-Отключение телеметрииУбирает фоновую нагрузку на диск
-Сетевой адаптер без снаСтабильный пинг без скачков
-
-
-Временные файлы (%TEMP%)Безопасная очистка системного кэша
-Кэш шейдеров DirectXУдаление устаревших файлов рендера
-
-
-
-Возможности PULSAR
-
-⚡ Низкий Input LagТонкая настройка прерываний устройств и таймеров системы для мгновенного отклика мыши.
-🛡️ Авто-бэкап реестраПеред каждым изменением сохраняется исходный ключ для мгновенного отката.
-🌐 Стабильный пингОтключение энергосбережения сетевой карты и оптимизация TCP/IP стека.
-Честный подход
-
-
-✕ Убрали из PULSAR
-• ✕Вырезание служб WindowsНе ломаем обновления и магазин приложений.
-• ✕Перегрев на ноутбукахБез агрессивных схем питания с троттлингом.
-✓ Добавили в PULSAR
-• ✓Оптимизация Flip-Model и VRRПлавный кадр в безрамочном режиме.
-• ✓Полный откат в 1 кликВозврат стандартных настроек за секунду.
-PULSAR PC Optimization © 2026
-Windows 10 / 11 (x64)
-
-const sc = document.getElementById('snow'), sx = sc.getContext('2d'), sb = document.getElementById('sbtn');
-let sOn = localStorage.getItem('p_snow') !== '0', fl = new Array();
-function rs() { sc.width = innerWidth; sc.height = innerHeight; }
-addEventListener('resize', rs); rs();
-for (let i = 0; i < 75; i++) {
-fl.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2 + .7, vy: Math.random() * 1 + .4, vx: (Math.random() - .5) * .4, a: Math.random() * .5 + .2 });
-}
-function updS() { sc.style.opacity = sOn ? 1 : 0; sb.textContent = sOn ? '❄ Снег: Вкл' : '❄ Снег: Выкл'; }
-updS();
-sb.onclick = () => { sOn = !sOn; localStorage.setItem('p_snow', sOn ? '1' : '0'); updS(); };
-(function loopS() {
-sx.clearRect(0, 0, sc.width, sc.height);
-if (sOn) fl.forEach(f => {
-f.y += f.vy; f.x += f.vx;
-if (f.y > sc.height) f.y = -5;
-if (f.x > sc.width) f.x = 0;
-if (f.x < 0) f.x = sc.width;
-sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.28);
-sx.fillStyle = 'rgba(255,255,255,' + f.a + ')'; sx.fill();
-});
-requestAnimationFrame(loopS);
-})();
-function t(e, id) {
-document.querySelectorAll('.pnl').forEach(p => p.classList.remove('act'));
-document.querySelectorAll('.tab').forEach(b => b.classList.remove('act'));
-document.getElementById(id).classList.add('act');
-e.currentTarget.classList.add('act');
-}
-const c = document.getElementById('pc'), cx = c.getContext('2d');
-let w, h, ay = .6, ax = .2, dr = false, lx = 0, ly = 0;
-function rp() {
-const r = c.getBoundingClientRect();
-c.width = r.width * devicePixelRatio; c.height = r.height * devicePixelRatio;
-cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-w = r.width; h = r.height;
-}
-addEventListener('resize', rp); rp();
-const pts3d = [
-{x:-.5,y:-.9,z:-.8}, {x:.5,y:-.9,z:-.8}, {x:.5,y:.9,z:-.8}, {x:-.5,y:.9,z:-.8},
-{x:-.5,y:-.9,z:.8},  {x:.5,y:-.9,z:.8},  {x:.5,y:.9,z:.8},  {x:-.5,y:.9,z:.8},
-{x:-.25,y:.05,z:-.5},{x:.35,y:.05,z:-.5},{x:.35,y:.2,z:.45},{x:-.25,y:.2,z:.45}
-];
-const lines = [
-{a:0,b:1,c:'#fff'},{a:1,b:2,c:'#fff'},{a:2,b:3,c:'#fff'},{a:3,b:0,c:'#fff'},
-{a:4,b:5,c:'#fff'},{a:5,b:6,c:'#fff'},{a:6,b:7,c:'#fff'},{a:7,b:4,c:'#fff'},
-{a:0,b:4,c:'#fff'},{a:1,b:5,c:'#fff'},{a:2,b:6,c:'#fff'},{a:3,b:7,c:'#fff'},
-{a:8,b:9,c:'#8e8e9a'},{a:9,b:10,c:'#8e8e9a'},{a:10,b:11,c:'#8e8e9a'},{a:11,b:8,c:'#8e8e9a'}
-];
-c.onmousedown = e => { dr = true; lx = e.clientX; ly = e.clientY; };
-onmouseup = () => dr = false;
-onmousemove = e => { if (!dr) return; ay += (e.clientX - lx) * .01; ax += (e.clientY - ly) * .01; lx = e.clientX; ly = e.clientY; };
-function pr(p) {
-let x1 = p.x * Math.cos(ay) - p.z * Math.sin(ay);
-let z1 = p.z * Math.cos(ay) + p.x * Math.sin(ay);
-let y2 = p.y * Math.cos(ax) - z1 * Math.sin(ax);
-let z2 = z1 * Math.cos(ax) + p.y * Math.sin(ax);
-let s = 260 / (z2 + 3.5);
-return { x: w / 2 + x1 * s, y: h / 2 + y2 * s };
-}
-(function loopP() {
-cx.clearRect(0, 0, w, h);
-if (!dr) ay += .007;
-const p = pts3d.map(pr);
-cx.lineWidth = 2;
-lines.forEach(l => {
-cx.strokeStyle = l.c;
-cx.beginPath(); cx.moveTo(p.at(l.a).x, p.at(l.a).y); cx.lineTo(p.at(l.b).x, p.at(l.b).y); cx.stroke();
-});
-[-.5, 0, .5].forEach(y => {
-const o = pr({x:0, y:y, z:.8});
-cx.beginPath(); cx.arc(o.x, o.y, 15, 0, 6.28);
-cx.strokeStyle = 'rgba(255,255,255,.75)'; cx.stroke();
-});
-requestAnimationFrame(loopP);
-})();
-const NS = 'pulsar_optcore_filonz';
-async function syncStats() {
-try {
-const vRes = await fetch('counterapi.dev' + NS + '/views/up');
-const vData = await vRes.json();
-if (vData.count) document.getElementById('total-views').textContent = vData.count;
-const dRes = await fetch('counterapi.dev' + NS + '/downloads');
-const dData = await dRes.json();
-document.getElementById('total-dl').textContent = dData.count || 0;
-} catch (e) {}
-}
-['dl1', 'dl2'].forEach(id => document.getElementById(id).addEventListener('click', () => {
-fetch('counterapi.dev' + NS + '/downloads/up')
-.then(r => r.json())
-.then(d => { if (d.count) document.getElementById('total-dl').textContent = d.count; })
-.catch(() => {});
-}));
-const bc = new BroadcastChannel('pulsar_online');
-let peers = new Set(['me']);
-bc.onmessage = e => {
-if (e.data === 'ping') { peers.add(Date.now()); bc.postMessage('pong'); }
-else if (e.data === 'pong') { peers.add(Math.random()); }
-updOn();
-};
-setInterval(() => { bc.postMessage('ping'); updOn(); }, 3000);
-function updOn() {
-const n = peers.size;
-document.getElementById('live-on').textContent = n;
-document.getElementById('live-on-big').textContent = n;
-}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><img src="logo.png" alt="" onerror="this.style.display='none'">PULSAR</a>
+    <nav class="links"><a href="#ui">Интерфейс</a><a href="#feat">Возможности</a><a href="#cmp">Подход</a></nav>
+    <div class="acts">
+      <div class="online-pill"><span class="dot"></span>Онлайн: <span id="live-on">1</span></div>
+      <button id="sbtn" class="btn btn-sm btn-g">❄ Снег: Вкл</button>
+      <a href="https://github.com" id="dl1" class="btn btn-sm">Скачать</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <img src="logo.png" alt="PULSAR" class="h-logo" onerror="this.style.display='none'">
+      <h1>Чистый FPS.<br><span>Нулевая</span> задержка.</h1>
+      <p>Настройка системы под соревновательные игры. Оптимизация прерываний, очистка мусора и ровный 1% Low с полным откатом в один клик.</p>
+      <div class="h-btns">
+        <a href="https://github.com" id="dl2" class="btn">Скачать PULSAR v1.0</a>
+        <a href="#ui" class="btn btn-g">Посмотреть интерфейс</a>
+      </div>
+      <div class="stats">
+        <div class="stat-item"><strong id="live-on-big">1</strong><span>Сейчас на сайте</span></div>
+        <div class="stat-item"><strong id="total-views">—</strong><span>Всего визитов</span></div>
+        <div class="stat-item"><strong id="total-dl">—</strong><span>Скачиваний</span></div>
+      </div>
+    </div>
+    <div class="box3d">
+      <div class="b3d-top"><span>PULSAR CORE 3D</span><span style="color:var(--grn)">● MSI Mode Active</span></div>
+      <canvas id="pc"></canvas>
+      <div class="b3d-top" style="margin:8px 0 0"><span>Потяни мышкой для вращения</span><span>Windows 10/11 x64</span></div>
+    </div>
+  </section>
+  <section id="ui" class="sec">
+    <div class="head"><h2>Интерфейс программы</h2><p>Покликай по вкладкам и переключателям прямо здесь.</p></div>
+    <div class="win">
+      <div class="w-bar"><span>PULSAR OPTIMIZER v1.0</span><span>Admin Mode</span></div>
+      <div class="w-body">
+        <div class="w-side">
+          <button class="tab act" onclick="t(event,'t1')">⚡ Игровой буст</button>
+          <button class="tab" onclick="t(event,'t2')">⚙️ Система и сеть</button>
+          <button class="tab" onclick="t(event,'t3')">🧹 Очистка</button>
+        </div>
+        <div class="w-main">
+          <div id="t1" class="pnl act">
+            <div class="row"><div><strong>MSI Mode для GPU и USB</strong><span>Прямая обработка прерываний без очередей</span></div><label class="sw"><input type="checkbox" checked><span class="sl"></span></label></div>
+            <div class="row"><div><strong>Приоритет игрового окна</strong><span>Максимум ресурсов CPU активной игре</span></div><label class="sw"><input type="checkbox" checked><span class="sl"></span></label></div>
+          </div>
+          <div id="t2" class="pnl">
+            <div class="row"><div><strong>Отключение телеметрии</strong><span>Убирает фоновую нагрузку на диск</span></div><label class="sw"><input type="checkbox" checked><span class="sl"></span></label></div>
+            <div class="row"><div><strong>Сетевой адаптер без сна</strong><span>Стабильный пинг без скачков</span></div><label class="sw"><input type="checkbox" checked><span class="sl"></span></label></div>
+          </div>
+          <div id="t3" class="pnl">
+            <div class="row"><div><strong>Временные файлы (%TEMP%)</strong><span>Безопасная очистка системного кэша</span></div><label class="sw"><input type="checkbox" checked><span class="sl"></span></label></div>
+            <div class="row"><div><strong>Кэш шейдеров DirectX</strong><span>Удаление устаревших файлов рендера</span></div><label class="sw"><input type="checkbox" checked><span class="sl"></span></label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="feat" class="sec">
+    <div class="head"><h2>Возможности PULSAR</h2></div>
+    <div class="grid">
+      <div class="card"><h3>⚡ Низкий Input Lag</h3><p>Тонкая настройка прерываний устройств и таймеров системы для мгновенного отклика мыши.</p></div>
+      <div class="card"><h3>🛡️ Авто-бэкап реестра</h3><p>Перед каждым изменением сохраняется исходный ключ для мгновенного отката.</p></div>
+      <div class="card"><h3>🌐 Стабильный пинг</h3><p>Отключение энергосбережения сетевой карты и оптимизация TCP/IP стека.</p></div>
+    </div>
+  </section>
+  <section id="cmp" class="sec">
+    <div class="head"><h2>Честный подход</h2></div>
+    <div class="cmp">
+      <div class="cbox">
+        <h3><b style="color:var(--red)">✕</b> Убрали из PULSAR</h3>
+        <ul class="clist">
+          <li><b style="color:var(--red)">✕</b><div><strong>Вырезание служб Windows</strong><span>Не ломаем обновления и магазин приложений.</span></div></li>
+          <li><b style="color:var(--red)">✕</b><div><strong>Перегрев на ноутбуках</strong><span>Без агрессивных схем питания с троттлингом.</span></div></li>
+        </ul>
+      </div>
+      <div class="cbox">
+        <h3><b style="color:var(--grn)">✓</b> Добавили в PULSAR</h3>
+        <ul class="clist">
+          <li><b style="color:var(--grn)">✓</b><div><strong>Оптимизация Flip-Model и VRR</strong><span>Плавный кадр в безрамочном режиме.</span></div></li>
+          <li><b style="color:var(--grn)">✓</b><div><strong>Полный откат в 1 клик</strong><span>Возврат стандартных настроек за секунду.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap f-in"><div><strong>PULSAR</strong> PC Optimization © 2026</div><div>Windows 10 / 11 (x64)</div></div></footer>
+<script>
+const sc=document.getElementById('snow'),sx=sc.getContext('2d'),sb=document.getElementById('sbtn');
+let sOn=localStorage.getItem('p_snow')!=='0',fl=[];
+function rs(){sc.width=innerWidth;sc.height=innerHeight}addEventListener('resize',rs);rs();
+for(let i=0;i<75;i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.7,vy:Math.random()*1+.4,vx:(Math.random()-.5)*.4,a:Math.random()*.5+.2});
+function updS(){sc.style.opacity=sOn?1:0;sb.textContent=sOn?'❄ Снег: Вкл':'❄ Снег: Выкл'}updS();
+sb.onclick=()=>{sOn=!sOn;localStorage.setItem('p_snow',sOn?'1':'0');updS()};
+(function loopS(){sx.clearRect(0,0,sc.width,sc.height);if(sOn)fl.forEach(f=>{f.y+=f.vy;f.x+=f.vx;if(f.y>sc.height)f.y=-5;if(f.x>sc.width)f.x=0;if(f.x<0)f.x=sc.width;sx.beginPath();sx.arc(f.x,f.y,f.r,0,6.28);sx.fillStyle='rgba(255,255,255,'+f.a+')';sx.fill()});requestAnimationFrame(loopS)})();
+function t(e,id){document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.tab').forEach(b=>b.classList.remove('act'));document.getElementById(id).classList.add('act');e.currentTarget.classList.add('act')}
+const c=document.getElementById('pc'),cx=c.getContext('2d');let w,h,ay=.6,ax=.2,dr=false,lx=0,ly=0;
+function rp(){const r=c.getBoundingClientRect();c.width=r.width*devicePixelRatio;c.height=r.height*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=r.width;h=r.height}addEventListener('resize',rp);rp();
+const v=[{x:-.5,y:-.9,z:-.8},{x:.5,y:-.9,z:-.8},{x:.5,y:.9,z:-.8},{x:-.5,y:.9,z:-.8},{x:-.5,y:-.9,z:.8},{x:.5,y:-.9,z:.8},{x:.5,y:.9,z:.8},{x:-.5,y:.9,z:.8},{x:-.25,y:.05,z:-.5},{x:.35,y:.05,z:-.5},{x:.35,y:.2,z:.45},{x:-.25,y:.2,z:.45}];
+const ed=[{a:0,b:1,c:'#fff'},{a:1,b:2,c:'#fff'},{a:2,b:3,c:'#fff'},{a:3,b:0,c:'#fff'},{a:4,b:5,c:'#fff'},{a:5,b:6,c:'#fff'},{a:6,b:7,c:'#fff'},{a:7,b:4,c:'#fff'},{a:0,b:4,c:'#fff'},{a:1,b:5,c:'#fff'},{a:2,b:6,c:'#fff'},{a:3,b:7,c:'#fff'},{a:8,b:9,c:'#8e8e9a'},{a:9,b:10,c:'#8e8e9a'},{a:10,b:11,c:'#8e8e9a'},{a:11,b:8,c:'#8e8e9a'}];
+c.onmousedown=e=>{dr=true;lx=e.clientX;ly=e.clientY};onmouseup=()=>dr=false;
+onmousemove=e=>{if(!dr)return;ay+=(e.clientX-lx)*.01;ax+=(e.clientY-ly)*.01;lx=e.clientX;ly=e.clientY};
+function pr(p){let x1=p.x*Math.cos(ay)-p.z*Math.sin(ay),z1=p.z*Math.cos(ay)+p.x*Math.sin(ay),y2=p.y*Math.cos(ax)-z1*Math.sin(ax),z2=z1*Math.cos(ax)+p.y*Math.sin(ax),s=260/(z2+3.5);return{x:w/2+x1*s,y:h/2+y2*s}}
+(function loopP(){cx.clearRect(0,0,w,h);if(!dr)ay+=.007;const p=v.map(pr);cx.lineWidth=2;ed.forEach(l=>{cx.strokeStyle=l.c;cx.beginPath();cx.moveTo(p[l.a].x,p[l.a].y);cx.lineTo(p[l.b].x,p[l.b].y);cx.stroke()});[-.5,0,.5].forEach(y=>{const o=pr({x:0,y:y,z:.8});cx.beginPath();cx.arc(o.x,o.y,15,0,6.28);cx.strokeStyle='rgba(255,255,255,.75)';cx.stroke()});requestAnimationFrame(loopP)})();
+const NS='pulsar_optcore_filonz';
+async function syncStats(){try{const vR=await fetch('https://counterapi.dev');const vD=await vR.json();if(vD.count)document.getElementById('total-views').textContent=vD.count;const dR=await fetch('https://counterapi.dev');const dD=await dR.json();document.getElementById('total-dl').textContent=dD.count||0}catch(e){}}
+['dl1','dl2'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{fetch('https://counterapi.dev').then(r=>r.json()).then(d=>{if(d.count)document.getElementById('total-dl').textContent=d.count}).catch(()=>{})}));
+const bc=new BroadcastChannel('pulsar_online');let peers=new Set(['me']);
+bc.onmessage=e=>{if(e.data==='ping'){peers.add(Date.now());bc.postMessage('pong')}else if(e.data==='pong'){peers.add(Math.random())}updOn()};
+setInterval(()=>{bc.postMessage('ping');updOn()},3000);
+function updOn(){const n=peers.size;document.getElementById('live-on').textContent=n;document.getElementById('live-on-big').textContent=n}
 syncStats();
+</script>
+</body>
+</html>
