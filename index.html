@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Optimizer — Максимальный FPS без фризов</title>
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --card: #131822;
+            --border: #1f293a;
+            --accent: #ff5500;
+            --accent-hover: #ff7733;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Шапка */
+        header { border-bottom: 1px solid var(--border); padding: 20px 0; position: sticky; top: 0; background: rgba(11, 14, 20, 0.85); backdrop-filter: blur(10px); z-index: 100; }
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
+        .logo span { color: var(--accent); }
+        
+        /* Кнопки */
+        .btn { display: inline-block; background: var(--accent); color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.2s; border: none; cursor: pointer; }
+        .btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+        .btn-sm { padding: 8px 18px; font-size: 14px; }
+
+        /* Первый экран */
+        .hero { text-align: center; padding: 100px 0 80px; background: radial-gradient(circle at top, rgba(255, 85, 0, 0.15), transparent 60%); }
+        .badge { display: inline-block; background: var(--card); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+        .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin: 0 auto 35px; }
+        .meta-info { margin-top: 15px; font-size: 13px; color: var(--muted); }
+
+        /* Сетка карточек */
+        .section { padding: 60px 0; }
+        .section-title { font-size: 32px; font-weight: 700; margin-bottom: 40px; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: var(--card); border: 1px solid var(--border); padding: 28px; border-radius: 14px; transition: 0.2s; }
+        .card:hover { border-color: var(--accent); }
+        .card h3 { font-size: 20px; margin-bottom: 10px; }
+        .card p { color: var(--muted); font-size: 15px; }
+
+        /* Подвал */
+        footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--muted); font-size: 14px; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <div class="logo">OPT<span>CORE</span> <small style="font-size: 12px; color: var(--muted);">v1.0</small></div>
+            <a href="#download" class="btn btn-sm">Скачать</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <div class="badge">Windows 10 / 11 • Полностью бесплатно</div>
+            <h1>Игры без фризов.<br><span>Windows</span> без лишнего.</h1>
+            <p>Безопасная настройка системы под ровный кадр, очистка мусора и отключение фоновой нагрузки в один клик.</p>
+            <a href="#download" id="download" class="btn">Скачать установщик (v1.0)</a>
+            <div class="meta-info">Размер: ~15 МБ • Откат любых настроек одной кнопкой</div>
+        </section>
+
+        <section class="section container">
+            <h2 class="section-title">Что умеет программа</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🚀 Игровой буст</h3>
+                    <p>Оптимизация приоритетов процессора и видеокарты для стабильного FPS и снижения задержки ввода.</p>
+                </div>
+                <div class="card">
+                    <h3>🧹 Умная очистка</h3>
+                    <p>Удаление временных файлов, старого кэша обновлений Windows и мусора браузеров без риска для личных данных.</p>
+                </div>
+                <div class="card">
+                    <h3>🛡️ Безопасный откат</h3>
+                    <p>Перед любым изменением создается резервная копия. Вернуть стандартные настройки Windows можно в любой момент.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            OPTCORE Optimizer © 2026 • Все права защищены
+        </div>
+    </footer>
+
+</body>
+</html>
